@@ -1,0 +1,46 @@
+{
+  "title": "Lithe Speaker Controls",
+  "config": {
+    "flow_title": "Pair {name}",
+    "step": {
+      "pair": {
+        "title": "Pair your speaker",
+        "description": "Enter the eight-digit management PIN for {name}.",
+        "data": {"pin": "Management PIN"}
+      },
+      "reauth_confirm": {
+        "title": "Reconnect your speaker",
+        "description": "Enter the management PIN for {name}. Home Assistant will keep the room and playback link.",
+        "data": {"pin": "Management PIN"}
+      },
+      "user": {
+        "title": "Add a speaker manually",
+        "description": "Enter the speaker’s HTTPS address, device ID, and verified certificate fingerprint.",
+        "data": {"url": "HTTPS address", "device_id": "Device ID", "fingerprint": "SHA-256 certificate fingerprint", "pin": "Management PIN"}
+      }
+    },
+    "error": {"pairing_failed": "Pairing failed. Check the PIN, speaker address and certificate identity."},
+    "abort": {
+      "invalid_device": "The speaker advertisement could not be verified.",
+      "identity_changed": "The speaker is advertising a different certificate. Verify it before pairing again.",
+      "already_configured": "This speaker is already configured.",
+      "reauth_successful": "Speaker pairing renewed."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Speaker options",
+        "description": "Link this speaker's Music Assistant player and optionally store the speaker Admin Password so Home Assistant can change security or system settings.",
+        "data": {
+          "playback_entity_id": "Music Assistant player",
+          "admin_password": "Admin password (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_playback_entity": "Choose a Music Assistant media player.",
+      "invalid_admin_password": "Admin password must be 6 to 64 printable ASCII characters."
+    }
+  }
+}

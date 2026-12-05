@@ -1,0 +1,187 @@
+{
+  "entity": {
+    "media_player": {
+      "speaker": {
+        "default": "mdi:speaker-wireless",
+        "state": {
+          "playing": "mdi:speaker-play",
+          "paused": "mdi:speaker-pause",
+          "off": "mdi:speaker-off"
+        }
+      }
+    },
+    "switch": {
+      "loudness": {
+        "default": "mdi:volume-high"
+      },
+      "night_mode": {
+        "default": "mdi:weather-night",
+        "state": {
+          "off": "mdi:white-balance-sunny"
+        }
+      },
+      "airplay_available": {
+        "default": "mdi:apple"
+      },
+      "cast_available": {
+        "default": "mdi:cast"
+      },
+      "bluetooth_available": {
+        "default": "mdi:bluetooth",
+        "state": {
+          "off": "mdi:bluetooth-off"
+        }
+      },
+      "aux_available": {
+        "default": "mdi:audio-input-rca"
+      },
+      "bluetooth_pairable": {
+        "default": "mdi:bluetooth-connect"
+      },
+      "muted": {
+        "default": "mdi:volume-off",
+        "state": {
+          "off": "mdi:volume-high"
+        }
+      },
+      "channels_linked": {
+        "default": "mdi:link-variant",
+        "state": {
+          "off": "mdi:link-variant-off"
+        }
+      },
+      "airplay_auth_enabled": {
+        "default": "mdi:lock-check",
+        "state": {
+          "off": "mdi:lock-open-outline"
+        }
+      },
+      "bluetooth_pin_enabled": {
+        "default": "mdi:shield-key",
+        "state": {
+          "off": "mdi:shield-key-outline"
+        }
+      },
+      "ssh_enabled": {
+        "default": "mdi:console-network",
+        "state": {
+          "off": "mdi:console-network-outline"
+        }
+      }
+    },
+    "button": {
+      "reboot": {
+        "default": "mdi:restart"
+      },
+      "software_reset": {
+        "default": "mdi:restore"
+      },
+      "network_reset": {
+        "default": "mdi:wifi-refresh"
+      },
+      "factory_reset": {
+        "default": "mdi:delete-alert"
+      },
+      "admin_lock": {
+        "default": "mdi:shield-lock"
+      }
+    },
+    "text": {
+      "device_name": {
+        "default": "mdi:rename-box"
+      },
+      "airplay_password": {
+        "default": "mdi:form-textbox-password"
+      },
+      "bluetooth_pin": {
+        "default": "mdi:dialpad"
+      },
+      "management_pin": {
+        "default": "mdi:numeric"
+      }
+    },
+    "number": {
+      "bass": {
+        "default": "mdi:equalizer"
+      },
+      "mid": {
+        "default": "mdi:equalizer"
+      },
+      "treble": {
+        "default": "mdi:equalizer"
+      },
+      "balance": {
+        "default": "mdi:pan-horizontal"
+      },
+      "volume": {
+        "default": "mdi:volume-high"
+      },
+      "left_volume": {
+        "default": "mdi:alpha-l-box-outline"
+      },
+      "right_volume": {
+        "default": "mdi:alpha-r-box-outline"
+      },
+      "volume_aes67_mic": {
+        "default": "mdi:microphone"
+      },
+      "volume_automation": {
+        "default": "mdi:bell-ring"
+      },
+      "loudness_bass": {
+        "default": "mdi:tune-vertical"
+      },
+      "loudness_mid": {
+        "default": "mdi:tune-vertical"
+      },
+      "loudness_treble": {
+        "default": "mdi:tune-vertical"
+      }
+    },
+    "select": {
+      "preset_index": {
+        "default": "mdi:tune-variant"
+      },
+      "output": {
+        "default": "mdi:speaker-multiple"
+      },
+      "announcement_output": {
+        "default": "mdi:bullhorn"
+      }
+    },
+    "sensor": {
+      "bluetooth_service": {
+        "default": "mdi:bluetooth",
+        "state": {
+          "Connected": "mdi:bluetooth-audio",
+          "unavailable": "mdi:bluetooth-off"
+        }
+      },
+      "source": {
+        "default": "mdi:audio-video"
+      },
+      "admin_mode": {
+        "default": "mdi:shield-lock-outline",
+        "state": {
+          "Unlocked": "mdi:shield-check",
+          "Locked": "mdi:shield-lock"
+        }
+      },
+      "wifi_network": {
+        "default": "mdi:wifi"
+      },
+      "wifi_rssi_dbm": {
+        "default": "mdi:wifi"
+      },
+      "eq_bass_effective": {
+        "default": "mdi:chart-bar"
+      },
+      "eq_mid_effective": {
+        "default": "mdi:chart-bar"
+      },
+      "eq_treble_effective": {
+        "default": "mdi:chart-bar"
+      }
+    }
+  }
+}

@@ -1,0 +1,144 @@
+set_admin_password:
+  name: Set admin password
+  description: Configure or rotate the speaker's Household Admin Password (optionally disabling SSH on initial setup).
+  fields:
+    device_id:
+      name: Speaker device
+      description: The Lithe Speaker device to configure.
+      required: true
+      selector:
+        device:
+          integration: lithe_speaker
+    new_password:
+      name: New admin password
+      description: 6 to 64 printable ASCII characters.
+      required: true
+      selector:
+        text:
+          type: password
+    current_password:
+      name: Current admin password
+      description: Required only when rotating an existing admin password.
+      required: false
+      selector:
+        text:
+          type: password
+    disable_ssh:
+      name: Disable SSH
+      description: Optionally turn SSH off when setting the admin password.
+      required: false
+      selector:
+        boolean:
+
+unlock_admin:
+  name: Unlock admin mode
+  description: Unlock Household Admin Mode on a speaker using its Admin Password (grants a 24h session).
+  fields:
+    device_id:
+      name: Speaker device
+      description: The Lithe Speaker device to unlock.
+      required: true
+      selector:
+        device:
+          integration: lithe_speaker
+    password:
+      name: Admin password
+      description: The speaker's configured Admin Password.
+      required: true
+      selector:
+        text:
+          type: password
+
+lock_admin:
+  name: Lock admin mode
+  description: Revoke Home Assistant's active Admin Mode token on a speaker.
+  fields:
+    device_id:
+      name: Speaker device
+      description: The Lithe Speaker device to lock.
+      required: true
+      selector:
+        device:
+          integration: lithe_speaker
+
+set_device_name:
+  name: Rename speaker universally
+  description: Update the universal speaker name across AirPlay, Bluetooth, Google Cast, and Wi-Fi.
+  fields:
+    device_id:
+      name: Speaker device
+      description: The Lithe Speaker device to rename.
+      required: true
+      selector:
+        device:
+          integration: lithe_speaker
+    name:
+      name: Speaker name
+      description: 1 to 48 printable ASCII characters (without quotes, backslashes, semicolons, $, or backticks).
+      required: true
+      selector:
+        text:
+
+set_priority_lock:
+  name: Set playback priority lock
+  description: Lock speaker playback priority to high (for announcements/Adhan) or return to normal.
+  fields:
+    device_id:
+      name: Speaker device
+      description: The Lithe Speaker device(s) to set priority on.
+      required: true
+      selector:
+        device:
+          integration: lithe_speaker
+    priority:
+      name: Priority level
+      description: Playback priority level ("high" or "normal").
+      required: false
+      default: high
+      selector:
+        select:
+          options:
+            - high
+            - normal
+    owner:
+      name: Owner
+      description: Display label of the requester holding the lock (e.g. Home Assistant).
+      required: false
+      default: Home Assistant
+      selector:
+        text:
+    label:
+      name: Playback label
+      description: What is playing (e.g. Adhan or Adhan Fajr).
+      required: false
+      selector:
+        text:
+    ttl_seconds:
+      name: Timeout (seconds)
+      description: Auto-expiry timeout in seconds (0 disables TTL).
+      required: false
+      default: 420
+      selector:
+        number:
+          min: 0
+          max: 86400
+          mode: box
+
+clear_priority_lock:
+  name: Clear playback priority lock
+  description: Release an active high-priority playback lock on the speaker.
+  fields:
+    device_id:
+      name: Speaker device
+      description: The Lithe Speaker device(s) to unlock.
+      required: true
+      selector:
+        device:
+          integration: lithe_speaker
+    force:
+      name: Force with Admin Mode
+      description: Force clear using unlocked Admin Mode if another source owns the lock.
+      required: false
+      default: false
+      selector:
+        boolean:
