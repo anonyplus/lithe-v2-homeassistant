@@ -219,6 +219,20 @@ class SpeakerEntitiesTest(unittest.IsolatedAsyncioTestCase):
         self.one.coordinator.data["source"] = {"fresh": True, "reported": "airplay"}
         self.assertEqual(source.native_value, "airplay")
 
+    async def test_conflicting_output_is_unknown_and_announcement_is_independent(self):
+        room = self.one.coordinator
+        options = {0: "Mono", 1: "Stereo"}
+        playback = SpeakerSelect(room, "output", "Output", options)
+        announcement = SpeakerSelect(room, "announcement_output", "Announcement", options)
+        room.data["settings"]["output"] = {"fresh": True, "reported": 0, "desired": 1}
+        room.data["settings"]["announcement_output"] = {"fresh": True, "reported": 1}
+        self.assertIsNone(playback.current_option)
+        self.assertEqual(announcement.current_option, "Stereo")
+        room.data["hardware_audio"]["output_mode"] = 0
+        self.assertEqual(playback.current_option, "Mono")
+        room.data["settings"]["output"]["fresh"] = False
+        self.assertIsNone(playback.current_option)
+
     async def test_preset_locks_base_tone_but_not_loudness_profile(self):
         self.one.coordinator.data["settings"]["preset_index"]["reported"] = 1
         tone = Tone(self.one.coordinator, "bass", "Bass")

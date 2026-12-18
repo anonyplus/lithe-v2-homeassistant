@@ -1,7 +1,7 @@
 {
   "domain": "lithe_speaker",
   "name": "Lithe Speaker Controls",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "documentation": "https://www.home-assistant.io/integrations/zeroconf/",
   "dependencies": ["zeroconf"],
   "codeowners": [],

@@ -14,6 +14,10 @@
 
 ---
 
+## Playback and announcement output
+
+The Output selector uses fresh speaker feedback. If the amplifier reports a different mode, the selector temporarily shows an unknown state. A push-to-talk announcement can use its own profile, so check **Announcement output** separately. After speech ends, wait for the next refresh before adjusting music playback.
+
 ## Ecosystem & Requirements (Read First!)
 
 - **Required Firmware (Prerequisite):** You **must** flash **`lithe-v2-open-firmware`** (https://github.com/anonyplus/lithe-v2-open-firmware) onto your **Lithe Audio V2 Multi-Room Wi-Fi Ceiling Speakers** first (this integration does not work with stock firmware, V1, or V3 speakers).

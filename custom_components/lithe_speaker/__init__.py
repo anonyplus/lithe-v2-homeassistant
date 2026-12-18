@@ -11,6 +11,7 @@ from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 import voluptuous as vol
 
+from .output import confirmed_output
 from .lithe_native_ha.client import (
     AdminRequiredError,
     CooldownError,
@@ -398,7 +399,8 @@ class SpeakerCoordinator(DataUpdateCoordinator):
             self.async_set_updated_data(snapshot)
             setting = snapshot["settings"].get(field, {})
             if (snapshot["boot_id"] != boot_id or receipt["status"] != "confirmed"
-                    or not setting.get("fresh") or setting.get("reported") != value):
+                    or not setting.get("fresh") or setting.get("reported") != value
+                    or (field == "output" and confirmed_output(snapshot) != value)):
                 raise HomeAssistantError(f"Speaker change was not confirmed ({receipt['status']})")
 
     async def async_set_airplay_password(self, password):
